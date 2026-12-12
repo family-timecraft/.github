@@ -62,9 +62,16 @@ The platform is maintained as a collection of focused, open-source repositories 
 
 ## Getting Started
 
+### Availability During Active Development
+
+During the period of active development, the desktop and tracker repositories remain closed. Prebuilt assemblies are available at [https://github.com/family-timecraft/.github/releases](https://github.com/family-timecraft/.github/releases) — each release ships the `.deb`, the `.AppImage`, and a `SHA256SUMS` file. The `.deb` package is in the process of testing.
+
 ### Desktop Installation
 
 TimeCraft is packaged for Debian and Ubuntu distributions as an all-in-one system package. The installer sets up the desktop user interface, background tracker, and system integrations in a single step:
+
+> [!WARNING]
+> **Never install packages from third-party sources if you do not understand what you are doing, have not reviewed the code, or do not trust the author.** If any of these apply to you, do not install this package.
 
 ```bash
 # Download the release package
@@ -74,7 +81,44 @@ sudo apt install ./timecraft_amd64.deb
 
 Once installed, launch **TimeCraft** from your system applications menu. Follow the onboarding wizard to configure the administrative parent password and default family schedules.
 
+> [!TIP]
+> If you know me personally on [LinkedIn](https://www.linkedin.com/in/ruslan-kryvko/), you can test the package and report your experience directly.
+
+### AppImage (Try Without Installing)
+
+An alternative way to try the app is the personal AppImage: a single file with no installation, no `sudo`, and nothing written outside your home directory.
+
+1. Download `timecraft-desktop_<version>_amd64.AppImage` and `SHA256SUMS` from the [releases page](https://github.com/family-timecraft/.github/releases).
+2. Verify the download:
+
+   ```bash
+   sha256sum --ignore-missing -c SHA256SUMS
+   ```
+
+3. Make it executable and run it:
+
+   ```bash
+   chmod +x timecraft-desktop_*.AppImage
+   ./timecraft-desktop_*.AppImage
+   ```
+
+The image carries the background collector and the GNOME Shell extension, so tracking needs no system-wide installation.
+
+#### The Setup Tab
+
+When TimeCraft runs from an AppImage, a **Setup** tab appears as the first tab of the window. It exists only for this launch type — it is hidden in the managed `.deb` install and during development — and walks you through everything the image cannot do on its own:
+
+![TimeCraft Desktop Setup tab showing all settings](images/desktop-setup-tab.png)
+
+* **Host prerequisites** — a live check of the session and display environment the tracker depends on.
+* **Window-tracking extension** — installs and enables the GNOME Shell extension that reports the focused window, showing its state from *Not installed* through *Installed* to *Active*.
+* **Background collector** — starts, stops, and supervises the Wayland collector for your account.
+* **Launcher and login start** — creates an app-menu and Desktop launcher pointing at the image file, and optionally starts TimeCraft at login. Both write only under your home directory and can be removed from the same tab.
+
 ### Mobile Pairing
+
+> [!NOTE]
+> Mobile pairing and the PWA client are currently not available for public testing.
 
 To monitor and approve tasks from a smartphone:
 
