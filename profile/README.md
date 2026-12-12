@@ -1,112 +1,86 @@
 # Family TimeCraft
 
-An Open-Source, Privacy-Preserving Digital Wellbeing Platform for Modern Linux
+Privacy-first screen-time management and positive habit building for families on Linux.
 
-## Coming soon
-
----
+> [!IMPORTANT]
+> **Public alpha (v0.1.0) & source transparency.** The GNOME Shell extension, the Wayland usage tracker, the shared SQLite schemas and domain contracts, and the UI library are already open source. The main desktop application repository — which houses the Tauri interface, the local rules engine, and collector packaging — remains private during active stabilization and will be published under AGPL-3.0 before the v1.0 release.
 
 ## Overview
 
-TimeCraft is a digital wellbeing and screen-time management platform designed specifically for families using Linux desktop environments.
+Traditional parental controls rely on silent surveillance, cloud tracking, and arbitrary lockouts — often sparking conflict at home and failing to work properly on modern Linux desktops.
 
-Rather than functioning as restrictive surveillance software or cloud-connected monitoring tools, TimeCraft establishes a transparent partnership between parents and children. It pairs native screen-time awareness with collaborative gamification, allowing children to earn entertainment time and virtual rewards by completing everyday responsibilities such as studies, household chores, and physical activity.
+TimeCraft takes a collaborative approach. Instead of spying, it builds clear agreements between parents and kids. Children view their daily screen-time allowances alongside a checklist of real-world responsibilities (homework, chores, reading, outdoor time) and earn extra play time or permanent virtual coins when they complete them.
 
----
+## Why TimeCraft?
 
-## Core Pillars for Families
+### 1. 100% Local-First & Zero Telemetry
 
-### 1. Data Sovereignty and Zero-Telemetry Privacy
+* **Your data stays home:** window activity logs and session histories live strictly on your machine in a local SQLite database.
+* **No cloud tracking:** browsing habits and window titles are never sent to external servers or analytics platforms.
+* **Privacy by design:** built around strict data-minimization principles for minors (GDPR Article 25).
 
-* **Local-First Storage**: All detailed application usage logs, active window titles, and session histories reside exclusively on your home computer in local SQLite databases.
-* **No Cloud Surveillance**: Browsing habits, private window titles, and personal activity logs are never transmitted to corporate servers, commercial analytics platforms, or external clouds.
-* **GDPR Privacy by Design**: Fully compliant with European privacy regulations (GDPR Article 25) regarding data minimization for minors.
+### 2. Positive Reinforcement Over Punishment
 
-### 2. Partnership and Positive Reinforcement
+* **Transparent rules:** clear daily budgets and quiet hours replace sudden, unexplained lockouts.
+* **Earn bonus time:** kids submit completed chores or study blocks to immediately unlock extra screen time.
+* **Persistent coin wallet:** tasks can award virtual coins that carry over day to day, helping children practice saving and goal-setting.
 
-* **Collaborative Agreements**: Replaces arbitrary lockouts and secret monitoring with explicit family rules and clear daily allowances.
-* **Task Engine and Bonus Time**: Children view their daily checklist and submit tasks for confirmation. Completed tasks immediately unlock bonus screen time.
-* **Permanent Coin Economy**: Tasks can also award virtual coins that never expire overnight. Children can save coins in their personal wallet, fostering patience, budgeting skills, and long-term goal setting.
+### 3. Built for Modern Linux
 
-### 3. Seamless Cross-Device Supervision
+* **Native Wayland & GNOME support:** a lightweight GNOME Shell bridge and D-Bus communication instead of legacy X11 hacks.
+* **Flexible app categorization:** group installed apps into Education, Development, Entertainment, or Gaming using custom matching rules (curated community presets coming soon).
+* **Two deployment modes:** use the portable AppImage for personal time tracking, or deploy the `.deb` package for tamper-resistant family enforcement.
 
-* **Instant Mobile Companion**: Parents and children can access the platform from any smartphone or tablet via an installable Progressive Web Application (PWA).
-* **Stateless Synchronization**: Remote interactions (approving tasks, granting extra time, viewing current status) route through an encrypted, stateless relay. The server acts purely as a real-time router and retains zero personal family data.
+## Project Roadmap & Status
 
----
+* [x] GNOME Shell window bridge, Wayland usage tracker, shared contracts & UI library (open source & ready)
+* [x] Desktop app, local rules & usage collector engine (signed alpha v0.1.0 binaries)
+* [ ] Community rule presets (in progress — repository public, preset bundles in development)
+* [ ] Open-sourcing the desktop repository (in progress — planned before v1.0)
+* [ ] Mobile companion PWA & stateless relay (in development — private during alpha, not yet available for public testing)
 
-## Key Features
+## Ecosystem Architecture
 
-* **Native Wayland and GNOME Compatibility**: Operates seamlessly within modern Wayland display servers and GNOME Shell on Ubuntu, Fedora, and Debian-based distributions.
-* **Intelligent Application Categorization**: Automatically categorizes software into Education, Development, Entertainment, or Gaming using flexible matching rules.
-* **Curfew and Schedule Enforcement**: Defines strict quiet hours (such as bedtime or study hours) during which recreational applications are suspended.
-* **Parental Security Controls**: Settings and limit modifications are protected by administrative password hashing.
-* **Community Presets**: Import curated, community-tested rules for identifying educational tools, popular games, and productivity applications without manual configuration.
+TimeCraft is organized into modular repositories:
 
----
-
-## Ecosystem Repositories
-
-The platform is maintained as a collection of focused, open-source repositories under the family-timecraft organization:
-
-| Repository | Description | Key Technologies |
+| Repository | Role | Status |
 | :--- | :--- | :--- |
-| [**timecraft-desktop-linux**](https://github.com/family-timecraft/timecraft-desktop-linux) | Primary desktop application, administrative dashboard, and settings interface | Tauri v2, Rust, SolidJS, SQLite |
-| [**timecraft-wayland-tracker**](https://github.com/family-timecraft/timecraft-wayland-tracker) | Background system service capturing active window sessions on Wayland | Python 3, D-Bus, SQLite (WAL) |
-| [**gnome-shell-extension-focused-window**](https://github.com/family-timecraft/gnome-shell-extension-focused-window) | Native GNOME Shell bridge reporting active window metadata to session D-Bus | JavaScript (GJS, ESM), Mutter API |
-| [**timecraft-ts-shared**](https://github.com/family-timecraft/timecraft-ts-shared) | Shared domain contracts, message envelopes, and schema definitions | TypeScript, Zod |
-| [**timecraft-ui-shared**](https://github.com/family-timecraft/timecraft-ui-shared) | Shared SolidJS UI component library for the TimeCraft clients | SolidJS, TypeScript |
-| [**timecraft-community-presets**](https://github.com/family-timecraft/timecraft-community-presets) | Open catalog of application categorization rules and daily schedule templates | JSON Schema, Declarative Rules |
+| [**gnome-shell-extension-focused-window**](https://github.com/family-timecraft/gnome-shell-extension-focused-window) | GNOME Shell 45+ extension exposing active window metadata over the session D-Bus | Public · GPL-2.0-or-later |
+| [**timecraft-wayland-tracker**](https://github.com/family-timecraft/timecraft-wayland-tracker) | Unprivileged Wayland usage collector running as a systemd user service (SQLite, WAL) | Public · AGPL-3.0 |
+| [**timecraft-ts-shared**](https://github.com/family-timecraft/timecraft-ts-shared) | TypeScript domain contracts, message envelopes, and SQLite DDL | Public · AGPL-3.0 |
+| [**timecraft-ui-shared**](https://github.com/family-timecraft/timecraft-ui-shared) | SolidJS component kit shared by the TimeCraft clients | Public · AGPL-3.0 |
+| [**timecraft-community-presets**](https://github.com/family-timecraft/timecraft-community-presets) | App categorization rules and schedule templates (bundles in development) | Public · CC0-1.0 data / MIT tooling |
+| [**timecraft-desktop-linux**](https://github.com/family-timecraft/timecraft-desktop-linux) | Tauri v2 + Rust desktop application, settings interface, and collector packaging | Private during alpha · AGPL-3.0 at v1.0 |
 
----
+The mobile companion PWA and the stateless relay behind phone-side approvals are under active development in private repositories and are planned to publish under AGPL-3.0.
 
 ## Getting Started
 
-### Availability During Active Development
+Prebuilt release files (`.AppImage`, `.deb`, and `SHA256SUMS`) are published on the [public alpha releases page](https://github.com/family-timecraft/.github/releases) while the desktop repository stays private. Choose the installation mode that fits your use case.
 
-During the period of active development, the desktop and tracker repositories remain closed. Prebuilt assemblies are available at [https://github.com/family-timecraft/.github/releases](https://github.com/family-timecraft/.github/releases) — each release ships the `.deb`, the `.AppImage`, and a `SHA256SUMS` file. The `.deb` package is in the process of testing.
+### 1. Personal mode & quick evaluation: AppImage (no root)
 
-### Desktop Installation
+Best for personal time management or previewing the UI safely without modifying system files. Because it runs strictly in user space without elevated privileges, it is not intended for tamper-resistant parental enforcement.
 
-TimeCraft is packaged for Debian and Ubuntu distributions as an all-in-one system package. The installer sets up the desktop user interface, background tracker, and system integrations in a single step:
-
-> [!WARNING]
-> **Never install packages from third-party sources if you do not understand what you are doing, have not reviewed the code, or do not trust the author.** If any of these apply to you, do not install this package.
-
-```bash
-# Download the release package
-# Install package and system dependencies
-sudo apt install ./timecraft_amd64.deb
-```
-
-Once installed, launch **TimeCraft** from your system applications menu. Follow the onboarding wizard to configure the administrative parent password and default family schedules.
-
-> [!TIP]
-> If you know me personally on [LinkedIn](https://www.linkedin.com/in/ruslan-kryvko/), you can test the package and report your experience directly.
-
-### AppImage (Try Without Installing)
-
-An alternative way to try the app is the personal AppImage: a single file with no installation, no `sudo`, and nothing written outside your home directory.
-
-1. Download `timecraft-desktop_<version>_amd64.AppImage` and `SHA256SUMS` from the [releases page](https://github.com/family-timecraft/.github/releases).
-2. Verify the download:
+1. Download `timecraft-desktop_<version>_amd64.AppImage` and `SHA256SUMS` from the [public alpha releases](https://github.com/family-timecraft/.github/releases).
+2. Verify file integrity before running:
 
    ```bash
    sha256sum --ignore-missing -c SHA256SUMS
    ```
 
-3. Make it executable and run it:
+3. Make it executable and launch:
 
    ```bash
    chmod +x timecraft-desktop_*.AppImage
    ./timecraft-desktop_*.AppImage
    ```
 
-The image carries the background collector and the GNOME Shell extension, so tracking needs no system-wide installation.
+When launched as an AppImage, a built-in **Setup** tab walks you through enabling the GNOME Shell extension, starting the background collector, and optionally adding an app-menu shortcut or autostart entry.
 
-#### The Setup Tab
+#### The Setup tab
 
-When TimeCraft runs from an AppImage, a **Setup** tab appears as the first tab of the window. It exists only for this launch type — it is hidden in the managed `.deb` install and during development — and walks you through everything the image cannot do on its own:
+The **Setup** tab appears as the first tab of the window only for this launch type — it is hidden in the managed `.deb` install and during development — and walks you through everything the image cannot do on its own:
 
 ![TimeCraft Desktop Setup tab showing all settings](images/desktop-setup-tab.png)
 
@@ -115,30 +89,47 @@ When TimeCraft runs from an AppImage, a **Setup** tab appears as the first tab o
 * **Background collector** — starts, stops, and supervises the Wayland collector for your account.
 * **Launcher and login start** — creates an app-menu and Desktop launcher pointing at the image file, and optionally starts TimeCraft at login. Both write only under your home directory and can be removed from the same tab.
 
-### Mobile Pairing
+### 2. Managed family mode (full parental control): `.deb` package
+
+Required for real parental control and bypass protection on Ubuntu 24.04+ or Debian-based systems. The `.deb` installer configures system-level services, system-wide policies, and stores the SQLite database in a protected system directory so a non-root child account cannot terminate the tracker or tamper with rules.
+
+> [!WARNING]
+> **Never install packages from third-party sources if you do not understand what you are doing, have not reviewed the code, or do not trust the author.** If any of these apply to you, do not install this package.
 
 > [!NOTE]
-> Mobile pairing and the PWA client are currently not available for public testing.
+> **Security & verification note.** Because the desktop and collector repository is still private during alpha testing, we recommend verifying the `SHA256SUMS` file, auditing our open-source GNOME Shell extension, Wayland tracker, and SQLite schemas, or testing the AppImage first before installing a `.deb` package with sudo. Releases are signed off by [@antmuraha](https://github.com/antmuraha).
 
-To monitor and approve tasks from a smartphone:
+```bash
+sudo apt install ./timecraft_amd64.deb
+```
 
-1. Open **TimeCraft Desktop** and navigate to the **Connected Devices** section.
-2. Select **Pair New Device** to generate a secure, single-use pairing QR code.
-3. Open the camera or browser on your mobile device, scan the code, and choose your access mode (Parent or Child).
-4. Save the page to your home screen for immediate, full-screen mobile access.
+Launch **TimeCraft** from your applications menu to configure the administrative parent password and family schedules.
 
----
+### Mobile companion (not yet available)
 
-## Open Source Licensing
+> [!NOTE]
+> Mobile pairing and the PWA client are currently not available for public testing. The roadmap above tracks their release.
 
-TimeCraft is dedicated to digital sovereignty and user freedom:
+## Security Model & Child-Bypass Prevention
 
-* **Desktop Application, Session Daemon, and Shared Libraries** (`timecraft-desktop-linux`, `timecraft-wayland-tracker`, `timecraft-ts-shared`, `timecraft-ui-shared`): Licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** to protect against proprietary cloud exploitation.
-* **GNOME Shell Integration** (`gnome-shell-extension-focused-window`): Licensed under **GPL-2.0-or-later** in compliance with upstream GNOME Shell standards.
-* **Community Presets and Schemas** (`timecraft-community-presets`): Preset, rule, and schedule data and their schemas are dedicated to the public domain under **CC0-1.0**; tooling code is licensed under the **MIT License**.
+To prevent children from disabling tracking or altering time limits, TimeCraft relies on standard Linux privilege separation when deployed via the `.deb` package:
 
----
+* **Standard user account for kids:** your child must use a standard Linux desktop account without sudo / administrator privileges, while parents manage the system from a separate admin account.
+* **System services & policies:** managed installation registers system-level services and configuration policies that an unprivileged user cannot stop, uninstall, or override.
+* **Protected database storage:** the SQLite database holding usage logs, coin balances, and active rules is placed in a system-protected path inaccessible for direct editing or deletion by the child's user account.
+* **Administrative password lock:** any rule, schedule, or reward adjustments inside the UI require the hashed parent password.
 
-## Feedback & Bug Reports
+## Feedback, Contribution Policy & Maintainer
 
-Code contributions are not currently accepted; suggestions, bug reports, and comments are welcome. Use the issue forms in the affected repository to file feedback — see the [support guide](https://github.com/family-timecraft/.github/blob/main/SUPPORT.md) for writing effective bug reports and suggestions. Organization-wide policy (commit conventions, review hygiene, linking rules) is documented in the [contributing guide](https://github.com/family-timecraft/.github/blob/main/CONTRIBUTING.md); participation is governed by the [code of conduct](https://github.com/family-timecraft/.github/blob/main/CODE_OF_CONDUCT.md). Security-sensitive reports follow the [security policy](https://github.com/family-timecraft/.github/blob/main/SECURITY.md).
+TimeCraft is created and maintained by Ruslan Kryvko ([@antmuraha](https://github.com/antmuraha) · [LinkedIn](https://www.linkedin.com/in/ruslan-kryvko/)).
+
+* **Contribution policy:** TimeCraft is open source for transparency, auditing, and personal forks, but external code pull requests are not accepted for the core application and tracker. Organization-wide policy (commit conventions, review hygiene, linking rules) is documented in the [contributing guide](https://github.com/family-timecraft/.github/blob/main/CONTRIBUTING.md).
+* **Feedback & bug reports:** bug reports, UX feedback, feature suggestions, and rule-preset ideas are warmly welcome. Please open an issue in the relevant repository (or in [.github/issues](https://github.com/family-timecraft/.github/issues) for desktop client feedback) following the [support guide](https://github.com/family-timecraft/.github/blob/main/SUPPORT.md), or reach out via [email](mailto:muraha.dev+timecraft@gmail.com).
+* **Security-sensitive reports:** follow the [security policy](https://github.com/family-timecraft/.github/blob/main/SECURITY.md) instead of public issue filing.
+* **Community:** participation is governed by the [code of conduct](https://github.com/family-timecraft/.github/blob/main/CODE_OF_CONDUCT.md).
+
+## Licensing
+
+* **Core applications, daemons & shared libraries** (desktop app, Wayland tracker, shared contracts, UI library, mobile companion, relay): **AGPL-3.0** — protecting against proprietary cloud exploitation.
+* **GNOME Shell extension:** **GPL-2.0-or-later**, in compliance with upstream GNOME Shell standards.
+* **Community rule data & schemas:** **CC0-1.0** (public domain); **tooling:** **MIT**.
