@@ -11,6 +11,18 @@ Traditional parental controls rely on silent surveillance, cloud tracking, and a
 
 TimeCraft takes a collaborative approach. Instead of spying, it builds clear agreements between parents and kids. Children view their daily screen-time allowances alongside a checklist of real-world responsibilities (homework, chores, reading, outdoor time) and earn extra play time or permanent virtual coins when they complete them.
 
+## Screenshots
+
+Every tab of the desktop shell, in navigation order. The Setup capture is real; the other eight are placeholders in [`profile/images/`](https://github.com/family-timecraft/.github/tree/main/profile/images) — dropping a real capture over the placeholder file makes it render.
+
+| | |
+| :--- | :--- |
+| **Setup** (AppImage only) ![Setup tab](images/desktop-setup-tab.png) | **Dashboard** ![Dashboard tab — screenshot pending](images/desktop-dashboard-tab.png) |
+| **Details** ![Details tab — screenshot pending](images/desktop-details-tab.png) | **Rules** ![Rules tab — screenshot pending](images/desktop-rules-tab.png) |
+| **Todos** ![Todos tab — screenshot pending](images/desktop-todos-tab.png) | **Coins** ![Coins tab — screenshot pending](images/desktop-coins-tab.png) |
+| **Bonus** ![Bonus tab — screenshot pending](images/desktop-bonus-tab.png) | **Devices** ![Devices tab — screenshot pending](images/desktop-devices-tab.png) |
+| **Settings** ![Settings tab — screenshot pending](images/desktop-settings-tab.png) | |
+
 ## Why TimeCraft?
 
 ### 1. 100% Local-First & Zero Telemetry
