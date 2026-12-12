@@ -105,14 +105,8 @@ The **Setup** tab appears as the first tab of the window only for this launch ty
 
 Required for real parental control and bypass protection on Ubuntu 24.04+ or Debian-based systems. The `.deb` installer configures system-level services, system-wide policies, and stores the SQLite database in a protected system directory so a non-root child account cannot terminate the tracker or tamper with rules.
 
-> [!CAUTION]
-> **The `.deb` package is in active testing and may still contain critical bugs.** Install it only if you accept that risk; for evaluation, prefer the `.AppImage` above, which does not touch system files.
-
-> [!WARNING]
-> **Never install packages from third-party sources if you do not understand what you are doing, have not reviewed the code, or do not trust the author.** If any of these apply to you, do not install this package.
-
-> [!NOTE]
-> **Security & verification note.** Because the desktop and collector repository is still private during alpha testing, we recommend verifying the `SHA256SUMS` file, auditing our open-source GNOME Shell extension, Wayland tracker, and SQLite schemas, or testing the AppImage first before installing a `.deb` package with sudo. Releases are signed off by [@antmuraha](https://github.com/antmuraha).
+> [!IMPORTANT]
+> **Before installing with sudo:** the `.deb` package is still in testing and may contain critical bugs, and the desktop repository remains private during alpha. Only install it if you have verified the download (`SHA256SUMS`, releases published by [@antmuraha](https://github.com/antmuraha)) and trust the source — otherwise evaluate the `.AppImage` first, which touches no system files.
 
 ```bash
 sudo apt install ./timecraft_amd64.deb
