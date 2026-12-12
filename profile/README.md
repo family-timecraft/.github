@@ -34,10 +34,10 @@ TimeCraft takes a collaborative approach. Instead of spying, it builds clear agr
 ## Project Roadmap & Status
 
 * [x] GNOME Shell window bridge, Wayland usage tracker, shared contracts & UI library (open source & ready)
-* [x] Desktop app, local rules & usage collector engine (signed alpha v0.1.0 binaries)
+* [x] Desktop app, local rules & usage collector engine (signed alpha v0.1.0 binaries; `.deb` installer in testing)
 * [ ] Community rule presets (in progress — repository public, preset bundles in development)
 * [ ] Open-sourcing the desktop repository (in progress — planned before v1.0)
-* [ ] Mobile companion PWA & stateless relay (in development — private during alpha, not yet available for public testing)
+* [ ] Mobile companion PWA & stateless relay (in development — closed source and not planned for open publication; not yet available for public testing)
 
 ## Ecosystem Architecture
 
@@ -52,7 +52,7 @@ TimeCraft is organized into modular repositories:
 | [**timecraft-community-presets**](https://github.com/family-timecraft/timecraft-community-presets) | App categorization rules and schedule templates (bundles in development) | Public · CC0-1.0 data / MIT tooling |
 | [**timecraft-desktop-linux**](https://github.com/family-timecraft/timecraft-desktop-linux) | Tauri v2 + Rust desktop application, settings interface, and collector packaging | Private during alpha · AGPL-3.0 at v1.0 |
 
-The mobile companion PWA and the stateless relay behind phone-side approvals are under active development in private repositories and are planned to publish under AGPL-3.0.
+The mobile companion PWA and the stateless relay behind phone-side approvals are under active development in private repositories. This code is **closed source and not planned for publication**.
 
 ## Getting Started
 
@@ -93,6 +93,9 @@ The **Setup** tab appears as the first tab of the window only for this launch ty
 
 Required for real parental control and bypass protection on Ubuntu 24.04+ or Debian-based systems. The `.deb` installer configures system-level services, system-wide policies, and stores the SQLite database in a protected system directory so a non-root child account cannot terminate the tracker or tamper with rules.
 
+> [!CAUTION]
+> **The `.deb` package is in active testing and may still contain critical bugs.** Install it only if you accept that risk; for evaluation, prefer the `.AppImage` above, which does not touch system files.
+
 > [!WARNING]
 > **Never install packages from third-party sources if you do not understand what you are doing, have not reviewed the code, or do not trust the author.** If any of these apply to you, do not install this package.
 
@@ -130,6 +133,7 @@ TimeCraft is created and maintained by Ruslan Kryvko ([@antmuraha](https://githu
 
 ## Licensing
 
-* **Core applications, daemons & shared libraries** (desktop app, Wayland tracker, shared contracts, UI library, mobile companion, relay): **AGPL-3.0** — protecting against proprietary cloud exploitation.
+* **Core applications, daemons & shared libraries** (desktop app, Wayland tracker, shared contracts, UI library): **AGPL-3.0** — protecting against proprietary cloud exploitation.
+* **Mobile companion PWA & stateless relay:** closed source, distributed only as part of the alpha, and not planned for publication.
 * **GNOME Shell extension:** **GPL-2.0-or-later**, in compliance with upstream GNOME Shell standards.
 * **Community rule data & schemas:** **CC0-1.0** (public domain); **tooling:** **MIT**.
