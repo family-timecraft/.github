@@ -13,7 +13,7 @@ TimeCraft takes a collaborative approach. Instead of spying, it builds clear agr
 
 ## Screenshots
 
-Every tab of the desktop shell, in navigation order. The Setup capture is real; the other eight are placeholders in [`profile/images/`](https://github.com/family-timecraft/.github/tree/main/profile/images) — dropping a real capture over the placeholder file makes it render.
+Every tab of the desktop shell, in navigation order. The Setup capture is real, the other eight are placeholders.
 
 | | |
 | :--- | :--- |
